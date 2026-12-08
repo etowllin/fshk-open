@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PBJ9J99oVrTkRiA9EGdZjBLrZh9mbfKEuZJLeE1VSCg='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>第一證券開戶資料填寫</title>
+<style>
+:root{
+  /* plan: one 560px column; sticky progress strip; questionnaire parts 一 to 十一 as ruled sections; a chip for every choice */
+  --bg:#f1f4f3; --surface:#ffffff; --ink:#17222b; --muted:#5a6772; --line:#d3dbd9;
+  --accent:#0c5a61; --on-accent:#ffffff; --accent-soft:#dcedec;
+  --warn:#6f4a00; --warn-bg:#fff2cf; --bad:#b3261e; --ok:#1b7449;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1619; --surface:#182227; --ink:#e6eef0; --muted:#9aa8b1; --line:#2c3a41;
+  --accent:#5fc4c6; --on-accent:#04201f; --accent-soft:#17353a;
+  --warn:#f2d68a; --warn-bg:#3a2f0c; --bad:#ff8f86; --ok:#6fd3a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1619; --surface:#182227; --ink:#e6eef0; --muted:#9aa8b1; --line:#2c3a41;
+  --accent:#5fc4c6; --on-accent:#04201f; --accent-soft:#17353a;
+  --warn:#f2d68a; --warn-bg:#3a2f0c; --bad:#ff8f86; --ok:#6fd3a0; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:560px;margin:0 auto;padding:0 16px 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:560px;margin:0 auto;padding:9px 16px 7px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.count{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600;white-space:nowrap}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+.intro{padding:26px 0 6px}
+h1{font-family:var(--display);font-size:30px;line-height:1.25;margin:0;text-wrap:balance;letter-spacing:.02em}
+.org{margin:4px 0 16px;color:var(--muted);font-size:14px;letter-spacing:.06em}
+.facts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.facts li{padding-left:14px;border-left:3px solid var(--accent);font-size:15px}
+.fine{font-size:13px;color:var(--muted);margin:16px 0 0}
+
+.part{padding:26px 0 4px;border-top:1px solid var(--line);margin-top:26px}
+h2{font-size:19px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
+.num{font-family:var(--display);font-size:22px;color:var(--accent);min-width:1.2em}
+.pnote{margin:0 0 4px;font-size:14px;color:var(--muted)}
+.fields{display:flex;flex-wrap:wrap;gap:16px 12px;margin-top:14px}
+.q{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:6px;scroll-margin-top:76px}
+.q.half{flex:1 1 calc(50% - 6px)}
+.q.third{flex:1 1 calc(33.333% - 8px)}
+.q.twothird{flex:2 1 calc(66.666% - 4px)}
+.lead{flex:1 1 100%;margin-bottom:-8px}
+.lab{font-size:15px;font-weight:600}
+.lead .lab{display:block}
+.hint{font-size:13px;color:var(--muted)}
+.msg{font-size:13px;color:var(--bad);font-weight:600}
+.msg:empty{display:none}
+
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+input::placeholder{color:var(--muted);opacity:.65}
+input.up{text-transform:uppercase}
+input.up::placeholder{text-transform:none}
+.q.bad input,.q.bad select{border-color:var(--bad)}
+.unit{display:flex;align-items:center;gap:8px}
+.unit span{white-space:nowrap;color:var(--muted);font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;cursor:pointer;text-align:center}
+.chip[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.q.bad .chip[aria-checked="false"]{border-color:var(--bad)}
+.chips.two .chip{flex:1 1 0}
+.chips.grid2{display:grid;grid-template-columns:1fr 1fr}
+.chips.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chips.five .chip{padding:8px 1px;font-size:13.5px}
+.q.inline{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:6px;align-items:center}
+.q.inline .lab{grid-column:1;grid-row:1}
+.q.inline .chips{grid-column:2;grid-row:1;flex-wrap:nowrap}
+.q.inline .chip{min-width:56px;padding:8px 10px}
+.q.inline .hint,.q.inline .msg,.q.inline .notice{grid-column:1/-1}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+
+.primary{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.04em}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:10px;background:transparent;color:var(--accent);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.mini{min-height:36px;padding:4px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer;white-space:nowrap}
+.send .primary{margin-top:14px}
+a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:8px 12px}
+.steps .primary{margin-top:0}
+.manual{display:flex;flex-direction:column;gap:12px;padding:2px 0 8px}
+.todo-h{font-weight:700;color:var(--bad);margin:18px 0 8px}
+#todo-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+#todo-list button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:14px}
+#todo-list b{color:var(--accent);margin-right:6px}
+.done{margin:18px 0 0;font-weight:700;color:var(--ok)}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.steps h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.steps h3::before{content:counter(s);font-family:var(--display);color:var(--accent);font-size:19px}
+.mail{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:15px}
+.mail dt{color:var(--muted);font-size:13px}
+.mail dd{margin:0;display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0}
+.mail dd span{overflow-wrap:anywhere;font-weight:600}
+.attach{margin:0;padding-left:20px;list-style:disc;font-size:15px;display:flex;flex-direction:column;gap:4px}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+#out{min-height:260px;font-size:13px;line-height:1.5;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;resize:vertical}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.flash{animation:flash 1.2s}
+@keyframes flash{0%,60%{background:var(--accent-soft)}100%{background:transparent}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><span class="brand">第一證券（香港）開戶資料</span><span class="count" id="count">已填 0／0</span></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main>
+  <section class="intro">
+    <h1>個人開戶資料</h1>
+    <p class="org">第一證券（香港）有限公司</p>
+    <ul class="facts">
+      <li>大部分題目用點的，約 5 分鐘。請先準備護照、身分證和銀行帳號。</li>
+      <li>要打字的欄位，可以按手機鍵盤上的麥克風用說的。</li>
+      <li>填完由您用自己的 email 寄出。這一頁不會上傳或保存您的資料，關掉分頁就清除。</li>
+    </ul>
+    <p class="fine">我們會依您的回答預填整套開戶文件，寄回給您核對，再請您親筆簽名。您提供的資料只用於第一證券（香港）有限公司的開戶與帳戶服務。</p>
+  </section>
+
+  <div id="parts"></div>
+
+  <section class="part send" id="send">
+    <h2><span class="num">十一</span>寄出</h2>
+    <p class="pnote">這一頁不會替您寄出。按下按鈕檢查後，用您自己的 email 寄給開戶窗口。</p>
+    <button type="button" class="primary" id="go">檢查並產生開戶資料</button>
+    <div id="todo" hidden>
+      <p class="todo-h" id="todo-h"></p>
+      <ul id="todo-list"></ul>
+    </div>
+    <div id="result" hidden>
+      <p class="done">都填好了，剩下兩步。</p>
+      <ol class="steps">
+        <li>
+          <h3>開好 email</h3>
+          <a class="primary" id="mailto" href="mailto:etowl@fcgm.sg">開啟 email，內容已帶好</a>
+          <p class="hint">會用您手機的郵件 App 開一封新信，收件人、主旨和內容都帶好了。收件人是開戶窗口 林育廷 LIN YU-TING。請用您在第一部分填的那個信箱寄。</p>
+        </li>
+        <li>
+          <h3>附上照片，按寄出</h3>
+          <ul class="attach" id="attach"></ul>
+          <p class="hint">證件用手機拍照即可，四角完整、字跡清楚。請直接附照片檔，不要壓縮成 zip 或加密碼。請用 email 寄，不要傳到 LINE 或群組。</p>
+        </li>
+      </ol>
+      <details id="manual">
+        <summary>沒有跳出寄信畫面？改用複製貼上</summary>
+        <div class="manual">
+          <p class="hint">信已經開好的話，不用理會這一段。沒有的話，請自己開一封新信，把下面三樣貼進去，再附上照片寄出。</p>
+          <dl class="mail">
+            <dt>收件人</dt><dd><span id="m-to">etowl@fcgm.sg</span><button type="button" class="mini" id="cp-to">複製</button></dd>
+            <dt>主旨</dt><dd><span id="m-sub"></span><button type="button" class="mini" id="cp-sub">複製</button></dd>
+            <dt>內容</dt><dd><span>開戶資料全文</span><button type="button" class="mini" id="cp-body">複製</button></dd>
+          </dl>
+          <textarea id="out" readonly aria-label="會寄出的開戶資料內容"></textarea>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span>開戶資料問答 v5　線上填寫版</span>
+    <button type="button" class="mini" id="reset">清除重填</button>
+  </footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+const KEY = 'fshk-ao-v5-draft';
+const TO = 'etowl@fcgm.sg';
+const DEFAULTS = { addr_ctry: '台灣', corr_same: '是', opt_estmt: '是', opt_etrade: '是', opt_connect: '是', opt_deriv: '是', pi: '是', sfc: '否', fax: '是' };
+const NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const YN = ['是', '否'];
+const CITIES = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '澎湖縣', '金門縣', '連江縣'];
+const EXP = ['無', '3年以下', '3–5年', '5–10年', '10年以上'];
+// [欄位, 畫面上的說法（台灣用語）, 問答 v5 的題目]
+const EXP_ROWS = [
+  ['x_stock', '股票', '股票'],
+  ['x_warr', '權證、股票選擇權、牛熊證', '窩輪 / 股票期權 / 牛熊證'],
+  ['x_fut', '期貨及選擇權', '期貨及期權'],
+  ['x_etf', 'ETF', 'ETF'],
+  ['x_hedge', '對沖基金（避險基金）', '對沖基金'],
+  ['x_struct', '結構型商品', '結構性產品'],
+  ['x_bond', '債券等固定收益', '債券等固定收益'],
+  ['x_other', '其他', '其他'],
+];
+const RISK = [
+  ['r2', '總投資經驗年數', ['10年以上', '5–10年', '5年以下', '無'], 'grid2'],
+  ['r3', '預期多久達成投資目標', ['1年內', '1–3年', '3–5年', '5–10年', '10–25年'], ''],
+  ['r4', '是否投資過股票或股票基金', ['是且可承受風險', '是但感到不安', '否但相信可承受', '否且會感到不安'], 'grid2'],
+  ['r5', '每年交易次數', ['100以上', '51–100', '5–50', '少於5'], 'grid2'],
+  ['r6', '偏好的報酬與虧損區間', [['-2%~+10%', '-2% ~ +10%'], ['-10%~+20%', '-10% ~ +20%'], ['-20%~+40%', '-20% ~ +40%'], ['-50%~+100%', '-50% ~ +100%']], 'grid2'],
+  ['r7', '高風險商品佔資產比例', ['<10%', '10–20%', '21–30%', '31–50%', '>50%'], ''],
+  ['r8', '開戶主要目的', ['存款', '投資', '財富規劃', '無特別原因'], 'grid2'],
+  ['r9', '檢視投資組合的頻率', ['每天數次', '每週', '每季', '每年'], 'grid2'],
+];
+
+const $ = (s, r) => (r || document).querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (v === false || v == null) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids) if (kid != null) e.append(kid);
+  return e;
+};
+
+let S = {};
+let F = [], byId = {}, rules = [], notes = [];
+let body = null, partNo = 0, saveTimer = 0;
+const TITLES = [];
+const parts = $('#parts');
+
+const raw = id => S[id];
+const val = id => { const x = S[id]; return Array.isArray(x) ? x : (x == null ? '' : String(x).replace(/\s+/g, ' ').trim()); };
+const has = (id, v) => (S[id] || []).includes(v);
+const shown = f => !f.show || f.show();
+const get = id => {
+  const f = byId[id], x = shown(f) ? val(id) : '';
+  return f.type === 'multi' ? (Array.isArray(x) ? x : []) : x;
+};
+const clean = s => String(s).replace(/[、，,；;／\/]/g, ' ').replace(/\s+/g, ' ').trim();
+const pad = n => String(n).padStart(2, '0');
+
+// ---------- 檢查 ----------
+const latin = v => /^[A-Za-z][A-Za-z .'\-]*$/.test(v) ? '' : '請照護照填英文字母';
+const acct = v => /^[A-Za-z0-9\- ]{6,34}$/.test(v) ? '' : '帳號只有數字、英文字母和連字號，請再看一次';
+const yearsOk = v => /^\d{1,2}$/.test(v) && +v <= 70 ? '' : '請填年數，例如 3';
+function twId(v) {
+  const s = v.toUpperCase();
+  if (/^[A-Z]{2}\d{8}$/.test(s)) return '';
+  if (!/^[A-Z][1289]\d{8}$/.test(s)) return '身分證字號是 1 個英文字母加 9 個數字';
+  const L = { A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17, I: 34, J: 18, K: 19, L: 20, M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25, S: 26, T: 27, U: 28, V: 29, W: 32, X: 30, Y: 31, Z: 33 };
+  const n = L[s[0]];
+  let t = Math.floor(n / 10) + (n % 10) * 9 + Number(s[9]);
+  for (let i = 1; i <= 8; i++) t += Number(s[i]) * (9 - i);
+  return t % 10 === 0 ? '' : '這個身分證字號的檢查碼不對，請對照身分證再打一次';
+}
+function mobileOk(v) {
+  const d = v.replace(/[\s\-()]/g, '');
+  if (/^09\d{8}$/.test(d)) return '';
+  if (/^09/.test(d)) return '台灣手機是 09 開頭共 10 碼，現在是 ' + d.length + ' 碼';
+  if (/^\+\d{8,15}$/.test(d)) return '';
+  return '台灣手機請填 09 開頭 10 碼；其他地區請加國碼，例如 +852';
+}
+function addrOk(v) {
+  if (!/[區鄉鎮市]/.test(v)) return '請從鄉鎮市區開始寫，例如「八德區廣興路102號12樓」';
+  if (!/號/.test(v)) return '請寫到門牌號，例如「102號12樓」';
+  if (/\d+\s*[-－–]\s*\d+(?!\s*號|\d)/.test(v)) return '「15-1」這種寫法請寫清楚，是「15樓之1」還是「15之1號」';
+  return '';
+}
+function dobIssue() {
+  const y = val('dob_y'), m = val('dob_m'), d = val('dob_d');
+  if (!y || !m || !d) return '';
+  const bad = '日期不對，請用西元年，例如 1980 年 10 月 18 日';
+  if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) return bad;
+  const dt = new Date(+y, +m - 1, +d);
+  if (dt.getFullYear() !== +y || dt.getMonth() !== +m - 1 || dt.getDate() !== +d) return bad;
+  if (+y < 1900 || dt > new Date()) return bad;
+  return '';
+}
+const working = () => S.job === '受僱' || S.job === '自營';
+const tw = () => S.addr_ctry === '台灣';
+const bankNow = () => !has('bank_later', 'later');
+const derivKnown = () => S.dk_c === '是' || S.dk_w === '是' || ['x_warr', 'x_fut', 'x_struct'].some(k => S[k] && S[k] !== '無');
+const derivAnswered = () => S.dk_c && S.dk_w && ['x_warr', 'x_fut', 'x_struct'].every(k => S[k]);
+function derivIssue() {
+  if (S.opt_deriv !== '是' || !derivAnswered() || derivKnown()) return '';
+  return '開通衍生產品交易，需要相關的課程、工作或交易經驗。您在第六、七部分都填沒有，請把這一項改成「否」，或回到第六、七部分補上。';
+}
+function piNote() {
+  if (S.pi !== '是') return '';
+  const low = [];
+  if (S.liquid && S.liquid !== '100萬以上') low.push('流動資產「' + S.liquid + '」');
+  const n = val('networth');
+  if (/^\d+$/.test(n) && +n < 103) low.push('資產淨值「' + (+n) + ' 萬美元」');
+  if (!low.length) return '';
+  return '專業投資者資格需要現金加證券合計 800 萬港元（約 103 萬美元）以上。您在第三部分填的' + low.join('、') + '低於這個數字，兩邊請確認一下。';
+}
+
+// ---------- 畫面 ----------
+function part(title, note) {
+  partNo += 1;
+  TITLES[partNo] = title;
+  body = h('div', { class: 'fields' });
+  parts.append(h('section', { class: 'part', id: 'part-' + partNo },
+    h('h2', null, h('span', { class: 'num', text: NUM[partNo] }), title),
+    note ? h('p', { class: 'pnote', text: note }) : null, body));
+}
+function lead(text, hint, show) {
+  const d = h('div', { class: 'lead' }, h('span', { class: 'lab', text }), hint ? h('span', { class: 'hint', text: hint }) : null);
+  body.append(d);
+  if (show) notes.push({ el: d, vis: show });
+}
+function add(f) {
+  f.req = f.req !== false;
+  f.part = partNo;
+  const isInput = f.type === 'text' || f.type === 'select';
+  const box = h('div', { class: 'q' + (f.w ? ' ' + f.w : '') + (f.lay === 'inline' ? ' inline' : ''), id: 'q-' + f.id });
+  f.box = box;
+  if (f.label) box.append(h(isInput ? 'label' : 'div', { class: 'lab', for: isInput ? f.id : null, id: 'l-' + f.id, text: f.label }));
+  if (f.hint) box.append(h('div', { class: 'hint', text: f.hint }));
+  if (f.type === 'text') {
+    const inp = h('input', { id: f.id, type: f.kind || 'text', inputmode: f.mode, placeholder: f.ph, autocomplete: f.ac || 'off', maxlength: f.max, autocapitalize: f.up ? 'characters' : 'off', class: f.up ? 'up' : null, spellcheck: 'false' });
+    inp.value = S[f.id] || '';
+    inp.addEventListener('input', () => { S[f.id] = inp.value; changed(); });
+    inp.addEventListener('blur', () => { f.touched = true; paintMsg(f); });
+    f.focus = () => inp.focus({ preventScroll: true });
+    box.append(f.unit ? h('div', { class: 'unit' }, inp, h('span', { text: f.unit })) : inp);
+  } else if (f.type === 'select') {
+    const sel = h('select', { id: f.id }, h('option', { value: '', text: '請選擇' }));
+    for (const o of f.opts) sel.append(h('option', { value: o, text: o }));
+    sel.value = S[f.id] || '';
+    sel.addEventListener('change', () => { S[f.id] = sel.value; f.touched = true; changed(); });
+    f.focus = () => sel.focus({ preventScroll: true });
+    box.append(sel);
+  } else {
+    const multi = f.type === 'multi';
+    const g = h('div', { class: 'chips' + (f.lay && f.lay !== 'inline' ? ' ' + f.lay : ''), role: multi ? 'group' : 'radiogroup', 'aria-labelledby': f.label ? 'l-' + f.id : null, 'data-f': f.id });
+    const values = f.opts.map(o => (Array.isArray(o) ? o[0] : o));
+    f.opts.forEach((o, i) => {
+      const b = h('button', { type: 'button', class: 'chip', role: multi ? 'checkbox' : 'radio', 'aria-checked': 'false', 'data-v': values[i], text: Array.isArray(o) ? o[1] : o });
+      b.addEventListener('click', () => {
+        if (multi) {
+          const cur = new Set(S[f.id] || []);
+          if (cur.has(values[i])) cur.delete(values[i]); else cur.add(values[i]);
+          S[f.id] = values.filter(x => cur.has(x));
+        } else {
+          S[f.id] = values[i];
+        }
+        f.touched = true;
+        changed();
+      });
+      g.append(b);
+    });
+    f.paint = () => {
+      for (const b of g.children) {
+        const on = multi ? has(f.id, b.dataset.v) : S[f.id] === b.dataset.v;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+    };
+    f.focus = () => g.firstChild.focus({ preventScroll: true });
+    box.append(g);
+  }
+  f.msg = h('div', { class: 'msg', role: 'alert' });
+  box.append(f.msg);
+  body.append(box);
+  F.push(f);
+  byId[f.id] = f;
+}
+const T = (id, label, o) => add(Object.assign({ id, label, type: 'text' }, o));
+const P = (id, label, opts, o) => add(Object.assign({ id, label, opts, type: 'pick' }, o));
+const M = (id, label, opts, o) => add(Object.assign({ id, label, opts, type: 'multi' }, o));
+const SEL = (id, label, opts, o) => add(Object.assign({ id, label, opts, type: 'select' }, o));
+function note(at, test) {
+  const el = h('div', { class: 'notice', role: 'status' });
+  el.hidden = true;
+  byId[at].box.append(el);
+  notes.push({ el, test });
+}
+const rule = (label, at, test) => rules.push({ label, at, test });
+
+function err(f) {
+  if (!shown(f)) return '';
+  const v = S[f.id];
+  const empty = v == null || (Array.isArray(v) ? !v.length : !String(v).trim());
+  if (empty) return f.req ? '還沒填' : '';
+  return f.check ? (f.check(Array.isArray(v) ? v : String(v).trim()) || '') : '';
+}
+function paintMsg(f) {
+  const m = f.touched || f.flag ? err(f) : '';
+  const show = m && (m !== '還沒填' || f.flag);
+  f.msg.textContent = show ? (m === '還沒填' ? '這一題還沒填' : m) : '';
+  f.box.classList.toggle('bad', !!show);
+}
+function refresh() {
+  let total = 0, done = 0;
+  for (const f of F) {
+    const vis = shown(f);
+    f.box.hidden = !vis;
+    if (f.paint) f.paint();
+    if (!vis) continue;
+    if (f.req) { total += 1; if (!err(f)) done += 1; }
+    paintMsg(f);
+  }
+  for (const n of notes) {
+    if (n.vis) { n.el.hidden = !n.vis(); continue; }
+    const t = n.test();
+    n.el.hidden = !t;
+    n.el.textContent = t;
+  }
+  $('#count').textContent = '已填 ' + done + '／' + total;
+  $('#bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+}
+function changed() {
+  $('#result').hidden = true;
+  $('#todo').hidden = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 存不了就算了 */ } }, 300);
+  refresh();
+}
+
+function render() {
+  parts.textContent = '';
+  F = []; byId = {}; rules = []; notes = []; partNo = 0;
+
+  part('基本資料');
+  T('name_zh', '中文姓名', { ph: '王大明', ac: 'name' });
+  lead('護照英文姓名', '照護照上的拼法，連字號也要打，例如 DA-MING');
+  T('en_sur', '姓', { w: 'half', up: 1, ph: 'WANG', check: latin, pl: '護照英文姓名' });
+  T('en_given', '名', { w: 'half', up: 1, ph: 'DA-MING', check: latin, pl: '護照英文姓名' });
+  T('en_mid', '中間名（沒有免填）', { req: false, up: 1, check: latin });
+  P('title', '稱謂', ['先生', '太太', '女士', '小姐']);
+  T('pp_no', '護照號碼', { up: 1, max: 12, check: v => (/^[A-Za-z0-9]{6,12}$/.test(v) ? '' : '護照號碼是 6 到 12 碼的英數字，請對照護照') });
+  P('pp_issue', '護照簽發地', ['台灣', '其他']);
+  T('pp_issue_o', '簽發地（請寫國家或地區）', { show: () => S.pp_issue === '其他' });
+  M('nat', '國籍', ['台灣', '其他國籍'], { hint: '有多重國籍請都選' });
+  T('nat_o', '其他國籍（請全部列出）', { show: () => has('nat', '其他國籍'), ph: '例如 加拿大' });
+  lead('出生年月日（西元）');
+  T('dob_y', '年', { w: 'third', mode: 'numeric', max: 4, ph: '1980', pl: '出生年月日' });
+  T('dob_m', '月', { w: 'third', mode: 'numeric', max: 2, ph: '10', pl: '出生年月日' });
+  T('dob_d', '日', { w: 'third', mode: 'numeric', max: 2, ph: '18', pl: '出生年月日' });
+  rule('出生年月日', 'dob_y', dobIssue);
+  note('dob_d', dobIssue);
+  T('birth_city', '出生城市', { w: 'half', ph: '台北' });
+  P('birth_ctry', '出生國家', ['台灣', '其他'], { w: 'half', lay: 'two' });
+  T('birth_ctry_o', '出生國家（請寫）', { show: () => S.birth_ctry === '其他' });
+  P('born_us', '是否在美國出生', YN, { lay: 'inline' });
+  lead('居住地址');
+  P('addr_ctry', '居住國家', ['台灣', '其他國家'], { lay: 'two' });
+  T('addr_zip', '郵遞區號（選填）', { w: 'third', mode: 'numeric', max: 6, req: false, show: tw, check: v => (/^\d{3}(\d{2,3})?$/.test(v) ? '' : '郵遞區號是 3、5 或 6 碼數字') });
+  SEL('addr_city', '縣市', CITIES, { w: 'twothird', show: tw });
+  T('addr_line', '鄉鎮市區、路街、巷弄、門牌、樓層', { show: tw, ph: '例如 八德區廣興路102號12樓', check: addrOk });
+  T('addr_free', '完整地址（含城市、省或州、國家、郵遞區號）', { show: () => !tw() });
+  P('corr_same', '通訊地址和居住地址一樣嗎', [['是', '一樣'], ['否', '不一樣']], { lay: 'inline' });
+  T('corr_addr', '通訊地址（請寫完整）', { show: () => S.corr_same === '否' });
+  T('mobile', '手機', { kind: 'tel', mode: 'tel', ph: '0912345678', ac: 'tel', check: mobileOk });
+  T('home_phone', '住宅電話（選填）', { kind: 'tel', mode: 'tel', req: false });
+  T('email', 'Email', { kind: 'email', mode: 'email', ac: 'email', hint: '之後的文件都寄到這個信箱。等一下也請用這個信箱把資料寄給我們。', check: v => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? '' : 'Email 格式不對，請再看一次') });
+
+  part('職業資料');
+  P('job', '目前的工作狀況', ['受僱', '自營', '退休', '家管']);
+  T('employer', '公司名稱', { show: working, ac: 'organization' });
+  P('biz', '公司業務性質', ['金融保險', '電子科技', '製造', '貿易', '醫療', '營建不動產', '零售服務', '教育公職', '其他'], { show: working });
+  T('biz_o', '業務性質（請寫）', { show: () => working() && S.biz === '其他' });
+  T('position', '職位', { show: working, w: 'half', ph: '例如 經理' });
+  T('years', '任職年數', { show: working, w: 'half', mode: 'numeric', max: 2, unit: '年', ph: '3', check: yearsOk });
+  T('office_addr', '公司地址', { show: working, ph: '例如 台北市信義區松仁路100號20樓' });
+  T('office_phone', '公司電話（選填）', { show: working, kind: 'tel', mode: 'tel', req: false, ph: '02-27001234' });
+
+  part('財務資料', '金額都是美元。');
+  P('income', '年收入', [['<2萬', '低於 2 萬'], ['2–4.99萬', '2–4.99 萬'], ['5–9.99萬', '5–9.99 萬'], ['10萬以上', '10 萬以上']]);
+  M('income_src', '收入來源（可複選）', ['薪金佣金', '儲蓄', '股息利息', '業務溢利', '投資獲利', '租金']);
+  M('fund_src', '資金來源地（可複選）', ['香港', '台灣', '中國', '新加坡', '美國', '其他']);
+  T('fund_o', '其他來源地（請寫）', { show: () => has('fund_src', '其他') });
+  P('liquid', '流動資產', [['<1萬', '低於 1 萬'], ['1萬–10萬', '1–10 萬'], ['10萬–50萬', '10–50 萬'], ['50萬–100萬', '50–100 萬'], ['100萬以上', '100 萬以上']]);
+  T('networth', '資產淨值（大約）', { w: 'half', mode: 'numeric', max: 7, unit: '萬美元', ph: '150', check: v => (/^\d+$/.test(v) && +v > 0 ? '' : '請填數字，單位是萬美元，例如 150') });
+  P('housing', '住屋狀況', ['自置有房貸', '自置無房貸', '租屋']);
+
+  part('稅務身分');
+  M('tax_ctry', '稅務居民國（可複選）', ['台灣', '其他國家']);
+  T('tw_id', '身分證字號（台灣的稅籍編號）', { show: () => has('tax_ctry', '台灣'), up: 1, max: 10, check: twId });
+  T('tax_o_ctry', '其他稅務居民國', { show: () => has('tax_ctry', '其他國家'), w: 'half' });
+  T('tax_o_tin', '該國稅籍編號（沒有請寫原因）', { show: () => has('tax_ctry', '其他國家'), w: 'half' });
+  P('us_citizen', '是否美國公民', YN, { lay: 'inline' });
+  P('us_gc', '是否持有美國綠卡', YN, { lay: 'inline' });
+  P('us_tax', '是否美國稅務居民', YN, { lay: 'inline' });
+  P('pep', '是否為政治人物（PEP）或其家屬、密切關係人', YN, { lay: 'inline' });
+  T('pep_d', '請寫姓名與關係', { show: () => S.pep === '是' });
+
+  part('銀行帳戶', '必須是您本人名下的帳戶，日後出金會匯到這裡。');
+  M('bank_later', null, [['later', '手邊沒有，稍後補']], { req: false });
+  T('bank_name', '銀行名稱', { show: bankNow, ph: '銀行全名，可加分行' });
+  T('usd_acct', '美元帳號', { show: bankNow, req: false, check: acct, hint: '外幣綜合帳戶兩格可以填同一個帳號，至少填一格。' });
+  T('hkd_acct', '港幣帳號', { show: bankNow, req: false, check: acct });
+  T('swift', 'SWIFT code（不確定可先留空）', { show: bankNow, req: false, up: 1, max: 11, check: v => (/^[A-Za-z]{6}[A-Za-z0-9]{2}([A-Za-z0-9]{3})?$/.test(v) ? '' : 'SWIFT code 是 8 或 11 碼英數字') });
+  rule('銀行帳號', 'usd_acct', () => (bankNow() && !val('usd_acct') && !val('hkd_acct') ? '美元帳號或港幣帳號至少填一個' : ''));
+
+  part('投資經驗', '每一項選您實際投資過多久。');
+  for (const [id, lab] of EXP_ROWS) P(id, lab, EXP, { lay: 'five' });
+  const fill = h('button', { type: 'button', class: 'ghost', id: 'exp-none', text: '沒選的都填「無」' });
+  fill.addEventListener('click', () => { for (const [id] of EXP_ROWS) if (!S[id]) S[id] = '無'; changed(); });
+  body.append(fill);
+
+  part('衍生產品認識');
+  P('dk_c', '是否上過衍生產品相關課程', YN, { lay: 'inline' });
+  T('dk_c_inst', '開課機構', { show: () => S.dk_c === '是', w: 'half' });
+  T('dk_c_name', '課程名稱', { show: () => S.dk_c === '是', w: 'half' });
+  P('dk_w', '是否有衍生產品相關工作經驗', YN, { lay: 'inline' });
+  T('dk_w_emp', '僱主名稱', { show: () => S.dk_w === '是', ph: '公司全名，不是行業別' });
+  T('dk_w_pos', '職稱', { show: () => S.dk_w === '是', w: 'half' });
+  T('dk_w_yrs', '年數', { show: () => S.dk_w === '是', w: 'half', mode: 'numeric', max: 2, unit: '年', check: yearsOk });
+
+  part('風險問卷', '請依您本人的實際情況回答，每題選一個。');
+  for (const [id, lab, opts, lay] of RISK) P(id, lab, opts, { lay });
+
+  part('開戶選項', '帳戶類型是現金帳戶。下面已先幫您選好，不需要的請改成「否」。');
+  P('opt_estmt', '電子結單', YN, { lay: 'inline' });
+  P('opt_etrade', '電子交易（網上、手機）', YN, { lay: 'inline' });
+  P('opt_connect', '中華通 A 股交易', YN, { lay: 'inline' });
+  P('opt_deriv', '衍生產品交易', YN, { lay: 'inline', hint: '選「是」要另簽衍生產品風險披露聲明書。' });
+  note('opt_deriv', derivIssue);
+  rule('衍生產品交易', 'opt_deriv', derivIssue);
+
+  part('其他確認', '下面已先幫您選好，不符合的請改。');
+  P('pi', '是否要投資私募基金或結構型商品', YN, { lay: 'inline', hint: '需要專業投資者資格：近 12 個月內的對帳單，現金加證券合計 800 萬港元以上。' });
+  note('pi', piNote);
+  P('sfc', '是否任職於香港證監會持牌法團或註冊機構', YN, { lay: 'inline' });
+  P('fax', '日後是否同意用傳真或 email 傳簽名文件下指示', YN, { lay: 'inline', hint: '例如基金申購。' });
+
+  refresh();
+}
+
+// ---------- 產生問答 v5 純文字 ----------
+function names() {
+  return [get('en_sur'), get('en_given'), get('en_mid')].filter(Boolean).map(s => s.toUpperCase());
+}
+function attachments() {
+  const a = ['護照資料頁（上下兩頁，效期內）', '身分證正反面', '地址證明（近三個月內的銀行、保險或水電帳單，要有您的姓名和現居地址）'];
+  if (EXP_ROWS.some(([id]) => S[id] && S[id] !== '無') || S.dk_c === '是' || S.dk_w === '是') a.push('投資經驗或衍生產品認識的佐證（例如其他券商或銀行的對帳單）');
+  if (S.pi === '是') a.push('資產證明（近 12 個月內的對帳單，現金和證券合計 800 萬港元以上）');
+  return a;
+}
+function build() {
+  const L = [];
+  const q = (label, answer) => L.push('* ' + label + '：' + (answer == null ? '' : answer));
+  const sec = t => { L.push(''); L.push(t); };
+
+  L.push('第一證券（香港）個人開戶資料');
+  L.push('（線上填寫，問答 v5）');
+
+  sec('一、基本資料');
+  q('中文姓名', get('name_zh'));
+  q('護照英文名（姓 / 名 / 中間名）', names().join(' / '));
+  q('稱謂', get('title'));
+  q('護照號碼', get('pp_no').toUpperCase());
+  q('證件簽發地', S.pp_issue === '其他' ? get('pp_issue_o') : get('pp_issue'));
+  const nat = [];
+  if (has('nat', '台灣')) nat.push('台灣');
+  if (has('nat', '其他國籍')) nat.push(...get('nat_o').split(/[、,，\/／;；\s]+/).filter(Boolean));
+  q('國籍（多重國籍請全部列出）', nat.join('、'));
+  q('西元出生年月日', get('dob_y') + '/' + pad(get('dob_m')) + '/' + pad(get('dob_d')));
+  q('出生地（城市、國家）', clean(get('birth_city')) + '、' + (S.birth_ctry === '其他' ? clean(get('birth_ctry_o')) : get('birth_ctry')));
+  q('是否在美國出生', get('born_us'));
+  let addr;
+  if (tw()) {
+    const city = get('addr_city');
+    let line = get('addr_line').replace(/\s+/g, '');
+    for (const c of [city, city.replace('台', '臺')]) if (c && line.startsWith(c)) line = line.slice(c.length);
+    addr = (get('addr_zip') ? get('addr_zip') + ' ' : '') + city + line + '，台灣';
+  } else {
+    addr = get('addr_free');
+  }
+  q('居住地址', addr);
+  q('通訊地址（如與居住地址不同）', S.corr_same === '否' ? get('corr_addr') : '');
+  q('住宅電話', get('home_phone'));
+  const mob = get('mobile').replace(/[\s\-()]/g, '');
+  q('手機', /^09\d{8}$/.test(mob) ? mob : get('mobile'));
+  q('傳真（如有）', '');
+  q('Email', get('email'));
+  q('文件寄送方式', 'email');
+
+  sec('二、職業資料');
+  const job = get('job');
+  if (working()) {
+    q('公司名稱', get('employer'));
+    q('公司業務性質', S.biz === '其他' ? get('biz_o') : get('biz'));
+    q('職位', get('position') + (job === '自營' ? '（自營）' : ''));
+    q('任職年期', get('years') + '年');
+    q('公司地址', get('office_addr'));
+    q('公司電話', get('office_phone'));
+  } else {
+    q('公司名稱', '不適用（' + job + '）');
+    q('公司業務性質', '不適用');
+    q('職位', job);
+    q('任職年期', '不適用');
+    q('公司地址', '');
+    q('公司電話', '');
+  }
+  q('公司傳真（如有）', '');
+
+  sec('三、財務資料');
+  q('年收入（美元）', get('income'));
+  q('收入來源（可複選）', get('income_src').join('、'));
+  q('資金來源地（可複選）', get('fund_src').map(x => (x === '其他' && get('fund_o') ? '其他（' + clean(get('fund_o')) + '）' : x)).join('、'));
+  q('流動資產（美元）', get('liquid'));
+  q('資產淨值（美元，大約）', get('networth') + '萬');
+  q('住屋狀況', get('housing'));
+
+  sec('四、稅務身分');
+  const tins = [];
+  if (has('tax_ctry', '台灣')) tins.push(['台灣', get('tw_id').toUpperCase()]);
+  if (has('tax_ctry', '其他國家')) tins.push([clean(get('tax_o_ctry')), clean(get('tax_o_tin'))]);
+  q('稅務居民國（可多個）', tins.map(t => t[0]).join('、'));
+  q('各國稅籍編號 TIN', tins.length === 1 ? tins[0][1] : tins.map(t => t[0] + ' ' + t[1]).join('、'));
+  q('是否美國公民', get('us_citizen'));
+  q('是否持有美國綠卡', get('us_gc'));
+  q('是否美國稅務居民', get('us_tax'));
+  q('是否為政治人物（PEP）或其家屬、密切關係人', S.pep === '是' ? '是，' + clean(get('pep_d')) : get('pep'));
+
+  sec('五、銀行帳戶');
+  q('銀行名稱', get('bank_name'));
+  q('港幣帳號', get('hkd_acct'));
+  q('美元帳號', get('usd_acct'));
+  q('SWIFT code', get('swift').toUpperCase());
+
+  sec('六、投資經驗');
+  for (const [id, , label] of EXP_ROWS) q(label, get(id));
+
+  sec('七、衍生產品認識');
+  q('是否上過衍生產品相關課程', S.dk_c === '是' ? '是，' + clean(get('dk_c_inst')) + '、' + clean(get('dk_c_name')) : get('dk_c'));
+  q('是否有衍生產品相關工作經驗', S.dk_w === '是' ? '是，' + clean(get('dk_w_emp')) + '、' + clean(get('dk_w_pos')) + '、' + get('dk_w_yrs') + '年' : get('dk_w'));
+
+  sec('八、風險問卷');
+  for (const [id, label] of RISK) q(label, get(id));
+
+  sec('九、開戶選項');
+  q('帳戶類型', '現金帳戶');
+  q('電子結單', get('opt_estmt'));
+  q('電子交易（網上 / 手機）', get('opt_etrade'));
+  q('中華通 A 股交易', get('opt_connect'));
+  q('衍生產品交易', get('opt_deriv'));
+
+  sec('十、其他確認');
+  q('是否要投資私募基金或結構型商品（需要專業投資者資格）', get('pi'));
+  q('是否任職於香港證監會持牌法團或註冊機構', get('sfc'));
+  q('日後是否同意用傳真或 email 傳簽名文件下指示', get('fax'));
+
+  sec('十一、隨信附上');
+  for (const a of attachments()) L.push('* ' + a);
+  return L.join('\n') + '\n';
+}
+
+// ---------- 寄出 ----------
+function problems() {
+  const out = [], seen = new Set();
+  const push = (f, label, msg) => {
+    const key = f.part + label;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ f, label, msg });
+  };
+  for (const f of F) {
+    f.flag = true;
+    const m = err(f);
+    if (m) push(f, f.pl || f.label || '這一題', m);
+  }
+  for (const r of rules) {
+    const m = r.test();
+    if (m) push(byId[r.at], r.label, m);
+  }
+  return out.sort((a, b) => F.indexOf(a.f) - F.indexOf(b.f));
+}
+function jump(f) {
+  f.box.scrollIntoView({ block: 'center' });
+  f.box.classList.remove('flash');
+  void f.box.offsetWidth;
+  f.box.classList.add('flash');
+  if (f.focus) f.focus();
+}
+async function copy(text, btn) {
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    try {
+      const ta = h('textarea');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      ta.value = text;
+      document.body.append(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e2) { ok = false; }
+  }
+  btn.textContent = ok ? '已複製' : '請手動複製';
+  setTimeout(() => { btn.textContent = label; }, 2200);
+}
+
+$('#go').addEventListener('click', () => {
+  const todo = problems();
+  refresh();
+  const list = $('#todo-list');
+  list.textContent = '';
+  if (todo.length) {
+    $('#result').hidden = true;
+    $('#todo-h').textContent = '還有 ' + todo.length + ' 題要補，點一下就會跳過去：';
+    const row = (f, text) => {
+      const b = h('button', { type: 'button' }, h('b', { text: NUM[f.part] }), text);
+      b.addEventListener('click', () => jump(f));
+      list.append(h('li', null, b));
+    };
+    if (todo.length > 8) {
+      const first = new Map(), n = new Map();
+      for (const t of todo) {
+        if (!first.has(t.f.part)) first.set(t.f.part, t.f);
+        n.set(t.f.part, (n.get(t.f.part) || 0) + 1);
+      }
+      for (const [p, f] of first) row(f, TITLES[p] + '　還有 ' + n.get(p) + ' 題');
+    } else {
+      for (const t of todo) row(t.f, t.label + '　' + t.msg);
+    }
+    $('#todo').hidden = false;
+    $('#todo').scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  $('#todo').hidden = true;
+  const text = build();
+  const subject = '開戶資料｜' + names().slice(0, 2).join(' ');
+  $('#out').value = text;
+  $('#m-sub').textContent = subject;
+  $('#mailto').href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+  $('#manual').open = false;
+  const at = $('#attach');
+  at.textContent = '';
+  for (const a of attachments()) at.append(h('li', { text: a }));
+  $('#result').hidden = false;
+  $('#result').scrollIntoView({ block: 'start' });
+});
+$('#cp-body').addEventListener('click', e => copy($('#out').value, e.currentTarget));
+// 開信的按鈕按下去之後，過一會兒把備用做法打開：信沒跳出來的人就看得到
+$('#mailto').addEventListener('click', () => { setTimeout(() => { $('#manual').open = true; }, 1500); });
+$('#cp-to').addEventListener('click', e => copy(TO, e.currentTarget));
+$('#cp-sub').addEventListener('click', e => copy($('#m-sub').textContent, e.currentTarget));
+
+let armed = 0;
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!armed) {
+    b.textContent = '再按一次，清掉全部';
+    armed = setTimeout(() => { armed = 0; b.textContent = '清除重填'; }, 4000);
+    return;
+  }
+  clearTimeout(armed); armed = 0; b.textContent = '清除重填';
+  try { sessionStorage.removeItem(KEY); } catch (e2) { /* 沒存過 */ }
+  S = Object.assign({}, DEFAULTS);
+  $('#result').hidden = true; $('#todo').hidden = true;
+  render();
+  window.scrollTo(0, 0);
+});
+
+S = Object.assign({}, DEFAULTS);
+try { Object.assign(S, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) { /* 沒有草稿 */ }
+render();
+})();
+</script>
+</body>
+</html>
