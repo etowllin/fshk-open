@@ -108,6 +108,11 @@ a.primary{display:flex;align-items:center;justify-content:center;text-decoration
 .mail dd{margin:0;display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0}
 .mail dd span{overflow-wrap:anywhere;font-weight:600}
 .attach{margin:0;padding-left:20px;list-style:disc;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.sec{margin:18px 0 14px;padding:14px 16px 12px;background:var(--accent-soft);border:1px solid var(--accent);border-left-width:5px;border-radius:10px}
+.sec h2{margin:0 0 8px;font-size:16px;line-height:1.3;color:var(--ink)}
+.sec ol{margin:0;padding-left:1.4em}
+.sec li{margin:0 0 6px;font-size:14.5px}
+.sec p{margin:8px 0 0;font-size:13px;color:var(--muted)}
 details{margin-top:14px}
 summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
 #out{min-height:260px;font-size:13px;line-height:1.5;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;resize:vertical}
@@ -128,8 +133,17 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display
     <ul class="facts">
       <li>大部分題目用點的，約 5 分鐘。請先準備護照、身分證和銀行帳號。</li>
       <li>要打字的欄位，可以按手機鍵盤上的麥克風用說的。</li>
-      <li>填完由您用自己的 email 寄出。這一頁不會上傳或保存您的資料，關掉分頁就清除。</li>
+      <li>填完由您用自己的 email 寄出。</li>
     </ul>
+    <aside class="sec" aria-labelledby="sec-h">
+      <h2 id="sec-h">資訊安全說明</h2>
+      <ol>
+        <li>這一頁只是填寫輔助，功能是把您的回答整理成一段文字。</li>
+        <li>這一頁不收集、不儲存、不傳送您的資料，沒有後台，也沒有資料庫。您填的內容只留在您手機的這個分頁裡，關掉分頁就清除。</li>
+        <li>資料由您本人用自己的 email 寄到公司信箱 etowl@fcgm.sg，之後的處理和保存依公司規定辦理。</li>
+      </ol>
+      <p>這一頁不會問您任何密碼或驗證碼，也不會請您匯款。連結只由開戶窗口本人傳給您；網址開頭不是 etowllin.github.io/fshk-open 的頁面，請不要填。</p>
+    </aside>
     <p class="fine">我們會依您的回答預填整套開戶文件，寄回給您核對，再請您親筆簽名。您提供的資料只用於第一證券（香港）有限公司的開戶與帳戶服務。</p>
   </section>
 
