@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PBJ9J99oVrTkRiA9EGdZjBLrZh9mbfKEuZJLeE1VSCg='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pN1KM+WsiFWJtiOQLDlEhNCiWUlImcoHpk61gdVOFXI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>第一證券開戶資料填寫</title>
+<title data-en="First Securities (HK) – Account Opening">第一證券開戶資料填寫</title>
 <style>
 :root{
   /* plan: one 560px column; sticky progress strip; questionnaire parts 一 to 十一 as ruled sections; a chip for every choice */
@@ -37,6 +37,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top-in{max-width:560px;margin:0 auto;padding:9px 16px 7px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .brand{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.tr{display:flex;align-items:center;gap:10px}
+.lang{min-height:32px;padding:3px 10px;border:1.5px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .count{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600;white-space:nowrap}
 .bar{height:3px;background:var(--line)}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
@@ -123,72 +125,72 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display
 </head>
 <body>
 <header class="top">
-  <div class="top-in"><span class="brand">第一證券（香港）開戶資料</span><span class="count" id="count">已填 0／0</span></div>
+  <div class="top-in"><span class="brand" data-en="First Securities (HK)">第一證券（香港）開戶資料</span><span class="tr"><span class="count" id="count">已填 0／0</span><button type="button" class="lang" id="lang" lang="en">English</button></span></div>
   <div class="bar"><i id="bar"></i></div>
 </header>
 <main>
   <section class="intro">
-    <h1>個人開戶資料</h1>
-    <p class="org">第一證券（香港）有限公司</p>
+    <h1 data-en="Individual Account Opening">個人開戶資料</h1>
+    <p data-en="First Securities (Hong Kong) Limited" class="org">第一證券（香港）有限公司</p>
     <ul class="facts">
-      <li>大部分題目用點的，約 5 分鐘。請先準備護照、身分證和銀行帳號。</li>
-      <li>要打字的欄位，可以按手機鍵盤上的麥克風用說的。</li>
-      <li>填完由您用自己的 email 寄出。</li>
+      <li data-en="Most questions are tap-to-answer and take about 5 minutes. Have your passport, ID card and bank account number ready.">大部分題目用點的，約 5 分鐘。請先準備護照、身分證和銀行帳號。</li>
+      <li data-en="For fields that need typing, you can tap the microphone on your phone keyboard and speak.">要打字的欄位，可以按手機鍵盤上的麥克風用說的。</li>
+      <li data-en="When you finish, you send it from your own email.">填完由您用自己的 email 寄出。</li>
     </ul>
     <aside class="sec" aria-labelledby="sec-h">
-      <h2 id="sec-h">資訊安全說明</h2>
+      <h2 data-en="Information security" id="sec-h">資訊安全說明</h2>
       <ol>
-        <li>這一頁只是填寫輔助，功能是把您的回答整理成一段文字。</li>
-        <li>這一頁不收集、不儲存、不傳送您的資料，沒有後台，也沒有資料庫。您填的內容只留在您手機的這個分頁裡，關掉分頁就清除。</li>
-        <li>資料由您本人用自己的 email 寄到公司信箱 etowl@fcgm.sg，之後的處理和保存依公司規定辦理。</li>
+        <li data-en="This page is only a form-filling aid. It turns your answers into a block of text.">這一頁只是填寫輔助，功能是把您的回答整理成一段文字。</li>
+        <li data-en="This page does not collect, store or transmit your data. It has no back end and no database. What you enter stays only in this tab on your phone and is cleared when you close the tab.">這一頁不收集、不儲存、不傳送您的資料，沒有後台，也沒有資料庫。您填的內容只留在您手機的這個分頁裡，關掉分頁就清除。</li>
+        <li data-en="You send the information yourself, from your own email, to our mailbox etowl@fcgm.sg. From there it is handled and kept under company policy.">資料由您本人用自己的 email 寄到公司信箱 etowl@fcgm.sg，之後的處理和保存依公司規定辦理。</li>
       </ol>
-      <p>這一頁不會問您任何密碼或驗證碼，也不會請您匯款。連結只由開戶窗口本人傳給您；網址開頭不是 etowllin.github.io/fshk-open 的頁面，請不要填。</p>
+      <p data-en="This page never asks for a password or verification code, and never asks you to send money. Only your account-opening officer sends you this link. Do not fill in any page whose address does not start with etowllin.github.io/fshk-open.">這一頁不會問您任何密碼或驗證碼，也不會請您匯款。連結只由開戶窗口本人傳給您；網址開頭不是 etowllin.github.io/fshk-open 的頁面，請不要填。</p>
     </aside>
-    <p class="fine">我們會依您的回答預填整套開戶文件，寄回給您核對，再請您親筆簽名。您提供的資料只用於第一證券（香港）有限公司的開戶與帳戶服務。</p>
+    <p data-en="We will pre-fill the full set of account-opening documents from your answers and send them back for you to check and sign by hand. Your information is used only for account opening and account services at First Securities (Hong Kong) Limited." class="fine">我們會依您的回答預填整套開戶文件，寄回給您核對，再請您親筆簽名。您提供的資料只用於第一證券（香港）有限公司的開戶與帳戶服務。</p>
   </section>
 
   <div id="parts"></div>
 
   <section class="part send" id="send">
-    <h2><span class="num">十一</span>寄出</h2>
-    <p class="pnote">這一頁不會替您寄出。按下按鈕檢查後，用您自己的 email 寄給開戶窗口。</p>
-    <button type="button" class="primary" id="go">檢查並產生開戶資料</button>
+    <h2><span class="num" id="send-num">十一</span><span data-en="Send">寄出</span></h2>
+    <p data-en="This page does not send anything for you. Tap the button to check your answers, then email them to your account-opening officer from your own email." class="pnote">這一頁不會替您寄出。按下按鈕檢查後，用您自己的 email 寄給開戶窗口。</p>
+    <button data-en="Check and prepare my answers" type="button" class="primary" id="go">檢查並產生開戶資料</button>
     <div id="todo" hidden>
       <p class="todo-h" id="todo-h"></p>
       <ul id="todo-list"></ul>
     </div>
     <div id="result" hidden>
-      <p class="done">都填好了，剩下兩步。</p>
+      <p data-en="All done. Two steps left." class="done">都填好了，剩下兩步。</p>
       <ol class="steps">
         <li>
-          <h3>開好 email</h3>
-          <a class="primary" id="mailto" href="mailto:etowl@fcgm.sg">開啟 email，內容已帶好</a>
-          <p class="hint">會用您手機的郵件 App 開一封新信，收件人、主旨和內容都帶好了。收件人是開戶窗口 林育廷 LIN YU-TING。請用您在第一部分填的那個信箱寄。</p>
+          <h3 data-en="Open the email">開好 email</h3>
+          <a data-en="Open email with everything filled in" class="primary" id="mailto" href="mailto:etowl@fcgm.sg">開啟 email，內容已帶好</a>
+          <p data-en="This opens a new message in your phone's mail app with the recipient, subject and body filled in. The recipient is your account-opening officer, LIN YU-TING. Please send it from the email address you gave in part 1. The body is in Chinese for our processing; it contains your answers as given." class="hint">會用您手機的郵件 App 開一封新信，收件人、主旨和內容都帶好了。收件人是開戶窗口 林育廷 LIN YU-TING。請用您在第一部分填的那個信箱寄。</p>
         </li>
         <li>
-          <h3>附上照片，按寄出</h3>
+          <h3 data-en="Attach photos and send">附上照片，按寄出</h3>
           <ul class="attach" id="attach"></ul>
-          <p class="hint">證件用手機拍照即可，四角完整、字跡清楚。請直接附照片檔，不要壓縮成 zip 或加密碼。請用 email 寄，不要傳到 LINE 或群組。</p>
+          <p data-en="Phone photos of your documents are fine: all four corners visible and the text clear. Attach the photo files directly, not as a zip or with a password. Send by email only, not by LINE or in a group chat." class="hint">證件用手機拍照即可，四角完整、字跡清楚。請直接附照片檔，不要壓縮成 zip 或加密碼。請用 email 寄，不要傳到 LINE 或群組。</p>
         </li>
       </ol>
       <details id="manual">
-        <summary>沒有跳出寄信畫面？改用複製貼上</summary>
+        <summary data-en="No email window? Copy and paste instead">沒有跳出寄信畫面？改用複製貼上</summary>
         <div class="manual">
-          <p class="hint">信已經開好的話，不用理會這一段。沒有的話，請自己開一封新信，把下面三樣貼進去，再附上照片寄出。</p>
+          <p data-en="If the email already opened, ignore this. Otherwise, start a new email yourself, paste in the three items below, attach the photos and send." class="hint">信已經開好的話，不用理會這一段。沒有的話，請自己開一封新信，把下面三樣貼進去，再附上照片寄出。</p>
           <dl class="mail">
-            <dt>收件人</dt><dd><span id="m-to">etowl@fcgm.sg</span><button type="button" class="mini" id="cp-to">複製</button></dd>
-            <dt>主旨</dt><dd><span id="m-sub"></span><button type="button" class="mini" id="cp-sub">複製</button></dd>
-            <dt>內容</dt><dd><span>開戶資料全文</span><button type="button" class="mini" id="cp-body">複製</button></dd>
+            <dt data-en="To">收件人</dt><dd><span id="m-to">etowl@fcgm.sg</span><button type="button" class="mini" id="cp-to" data-en="Copy">複製</button></dd>
+            <dt data-en="Subject">主旨</dt><dd><span id="m-sub"></span><button type="button" class="mini" id="cp-sub" data-en="Copy">複製</button></dd>
+            <dt data-en="Body">內容</dt><dd><span data-en="Full text of your answers">開戶資料全文</span><button type="button" class="mini" id="cp-body" data-en="Copy">複製</button></dd>
           </dl>
-          <textarea id="out" readonly aria-label="會寄出的開戶資料內容"></textarea>
+          <textarea id="out" readonly aria-label="會寄出的開戶資料內容" data-en-label="The answers that will be sent"></textarea>
         </div>
       </details>
     </div>
   </section>
 
   <footer>
-    <span>開戶資料問答 v5　線上填寫版</span>
-    <button type="button" class="mini" id="reset">清除重填</button>
+    <span data-en="Account opening questionnaire v5 · online form">開戶資料問答 v5　線上填寫版</span>
+    <button type="button" class="mini" id="reset" data-en="Clear and start over">清除重填</button>
   </footer>
 </main>
 
@@ -196,6 +198,105 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display
 (() => {
 'use strict';
 const KEY = 'fshk-ao-v5-draft';
+const LKEY = 'fshk-ao-lang';
+let LANG = 'zh';
+try {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'zh') LANG = q;
+  else if (sessionStorage.getItem(LKEY) === 'en') LANG = 'en';
+} catch (e) { /* 預設中文 */ }
+const en = () => LANG === 'en';
+// 英文介面只換畫面上的字；存的值和寄出的內容一律是中文問答 v5
+const EN = {
+  '基本資料': 'Basic information', '職業資料': 'Employment', '財務資料': 'Financial information', '金額都是美元。': 'All amounts are in US dollars.',
+  '稅務身分': 'Tax status', '銀行帳戶': 'Bank account', '必須是您本人名下的帳戶，日後出金會匯到這裡。': 'It must be an account in your own name. Withdrawals will be paid into it.',
+  '投資經驗': 'Investment experience', '每一項選您實際投資過多久。': 'For each item, choose how long you have actually invested in it.',
+  '衍生產品認識': 'Knowledge of derivatives', '風險問卷': 'Risk questionnaire', '請依您本人的實際情況回答，每題選一個。': 'Answer based on your own situation. Choose one answer per question.',
+  '開戶選項': 'Account options', '帳戶類型是現金帳戶。下面已先幫您選好，不需要的請改成「否」。': 'The account type is a cash account. The options below are preselected; change any you do not want to "No".',
+  '其他確認': 'Other confirmations', '下面已先幫您選好，不符合的請改。': 'These are preselected; change any that do not apply to you.',
+  '中文姓名': 'Chinese name (if none, write your full name)', '護照英文姓名': 'Name as in passport', '照護照上的拼法，連字號也要打，例如 DA-MING': 'Spell it exactly as in your passport, including hyphens, e.g. DA-MING',
+  '姓': 'Surname', '名': 'Given name(s)', '中間名（沒有免填）': 'Middle name (optional)', '稱謂': 'Title', '先生': 'Mr', '太太': 'Mrs', '女士': 'Ms', '小姐': 'Miss',
+  '護照號碼': 'Passport number', '護照號碼是 6 到 12 碼的英數字，請對照護照': 'A passport number has 6 to 12 letters and digits. Please check your passport.',
+  '護照簽發地': 'Passport issued in', '台灣': 'Taiwan', '其他': 'Other', '簽發地（請寫國家或地區）': 'Issuing country or region',
+  '國籍': 'Nationality', '其他國籍': 'Other nationality', '有多重國籍請都選': 'If you hold more than one nationality, select all.', '其他國籍（請全部列出）': 'Other nationalities (list all)', '例如 加拿大': 'e.g. Canada',
+  '出生年月日（西元）': 'Date of birth', '出生年月日': 'Date of birth', '年': 'Year', '月': 'Month', '日': 'Day',
+  '日期不對，請用西元年，例如 1980 年 10 月 18 日': 'This date is not valid. Enter the full year, e.g. 1980, then month and day.',
+  '出生城市': 'City of birth', '台北': 'e.g. Taipei', '出生國家': 'Country of birth', '出生國家（請寫）': 'Country of birth (please specify)', '是否在美國出生': 'Born in the United States?',
+  '是': 'Yes', '否': 'No', '居住地址': 'Residential address', '居住國家': 'Country of residence', '其他國家': 'Other country',
+  '郵遞區號（選填）': 'Postal code (optional)', '郵遞區號是 3、5 或 6 碼數字': 'A postal code has 3, 5 or 6 digits.', '縣市': 'City or county', '請選擇': 'Select',
+  '鄉鎮市區、路街、巷弄、門牌、樓層': 'District, road, lane, number and floor (in Chinese, as on your ID card)',
+  '請從鄉鎮市區開始寫，例如「八德區廣興路102號12樓」': 'Start from the district, e.g. 八德區廣興路102號12樓', '請寫到門牌號，例如「102號12樓」': 'Include the house number (號), e.g. 102號12樓',
+  '「15-1」這種寫法請寫清楚，是「15樓之1」還是「15之1號」': 'Please spell out "15-1": floor 15 unit 1 (15樓之1), or number 15-1 (15之1號)?',
+  '完整地址（含城市、省或州、國家、郵遞區號）': 'Full address (city, state or province, country, postal code)',
+  '通訊地址和居住地址一樣嗎': 'Is your correspondence address the same?', '一樣': 'Same', '不一樣': 'Different', '通訊地址（請寫完整）': 'Correspondence address (in full)',
+  '手機': 'Mobile phone', '住宅電話（選填）': 'Home phone (optional)',
+  '之後的文件都寄到這個信箱。等一下也請用這個信箱把資料寄給我們。': 'We will send all documents to this address. Please also use it to email this form to us.',
+  'Email 格式不對，請再看一次': 'This email address does not look right. Please check it.',
+  '目前的工作狀況': 'Current employment status', '受僱': 'Employed', '自營': 'Self-employed', '退休': 'Retired', '家管': 'Homemaker',
+  '公司名稱': 'Company name', '公司業務性質': 'Nature of business', '金融保險': 'Finance & insurance', '電子科技': 'Electronics & tech', '製造': 'Manufacturing', '貿易': 'Trading',
+  '醫療': 'Healthcare', '營建不動產': 'Construction & real estate', '零售服務': 'Retail & services', '教育公職': 'Education & public sector', '業務性質（請寫）': 'Nature of business (please specify)',
+  '職位': 'Position', '例如 經理': 'e.g. Manager', '任職年數': 'Years with this employer', '請填年數，例如 3': 'Enter the number of years, e.g. 3',
+  '公司地址': 'Company address', '例如 台北市信義區松仁路100號20樓': 'e.g. 20F, No. 100, Songren Rd, Xinyi Dist, Taipei', '公司電話（選填）': 'Company phone (optional)',
+  '年收入': 'Annual income', '低於 2 萬': 'Under 20,000', '2–4.99 萬': '20,000–49,999', '5–9.99 萬': '50,000–99,999', '10 萬以上': '100,000 or more',
+  '收入來源（可複選）': 'Source of income (select all that apply)', '薪金佣金': 'Salary & commission', '儲蓄': 'Savings', '股息利息': 'Dividends & interest', '業務溢利': 'Business profits', '投資獲利': 'Investment gains', '租金': 'Rent',
+  '資金來源地（可複選）': 'Where your funds come from (select all that apply)', '香港': 'Hong Kong', '中國': 'Mainland China', '新加坡': 'Singapore', '美國': 'United States', '其他來源地（請寫）': 'Other places (please specify)',
+  '流動資產': 'Liquid assets', '低於 1 萬': 'Under 10,000', '1–10 萬': '10,000–100,000', '10–50 萬': '100,000–500,000', '50–100 萬': '500,000–1,000,000', '100 萬以上': '1,000,000 or more',
+  '資產淨值（大約）': 'Net worth (approx.)', '請填數字，單位是萬美元，例如 150': 'Enter a number in units of US$10,000, e.g. 150 for US$1.5 million',
+  '住屋狀況': 'Housing', '自置有房貸': 'Own, with mortgage', '自置無房貸': 'Own, no mortgage', '租屋': 'Rent',
+  '稅務居民國（可複選）': 'Country of tax residence (select all that apply)', '身分證字號（台灣的稅籍編號）': 'Taiwan ID number (your Taiwan tax number)',
+  '身分證字號是 1 個英文字母加 9 個數字': 'A Taiwan ID number is 1 letter followed by 9 digits.', '這個身分證字號的檢查碼不對，請對照身分證再打一次': 'This ID number does not pass the check. Please type it again from your ID card.',
+  '其他稅務居民國': 'Other country of tax residence', '該國稅籍編號（沒有請寫原因）': 'Tax number there (if none, give the reason)',
+  '是否美國公民': 'US citizen?', '是否持有美國綠卡': 'US green card holder?', '是否美國稅務居民': 'US tax resident?',
+  '是否為政治人物（PEP）或其家屬、密切關係人': 'A politically exposed person (PEP), or a family member or close associate of one?', '請寫姓名與關係': 'Name and relationship',
+  '手邊沒有，稍後補': 'I do not have it now; I will send it later', '銀行名稱': 'Bank name', '銀行全名，可加分行': 'Full bank name, branch optional', '美元帳號': 'USD account number',
+  '外幣綜合帳戶兩格可以填同一個帳號，至少填一格。': 'For a multi-currency account you can enter the same number in both. Fill in at least one.', '港幣帳號': 'HKD account number',
+  '帳號只有數字、英文字母和連字號，請再看一次': 'Account numbers contain only digits, letters and hyphens. Please check it.', 'SWIFT code（不確定可先留空）': 'SWIFT code (leave blank if unsure)',
+  'SWIFT code 是 8 或 11 碼英數字': 'A SWIFT code has 8 or 11 letters and digits.', '銀行帳號': 'Bank account', '美元帳號或港幣帳號至少填一個': 'Enter at least one USD or HKD account number.',
+  '股票': 'Stocks', '權證、股票選擇權、牛熊證': 'Warrants, stock options, CBBCs', '期貨及選擇權': 'Futures and options', '對沖基金（避險基金）': 'Hedge funds', '結構型商品': 'Structured products', '債券等固定收益': 'Bonds and other fixed income',
+  '無': 'None', '3年以下': '<3 yrs', '3–5年': '3–5 yrs', '5–10年': '5–10 yrs', '10年以上': '10+ yrs', '沒選的都填「無」': 'Set all unanswered to "None"',
+  '是否上過衍生產品相關課程': 'Attended a course on derivatives?', '開課機構': 'Course provider', '課程名稱': 'Course name', '是否有衍生產品相關工作經驗': 'Work experience related to derivatives?',
+  '僱主名稱': 'Employer name', '公司全名，不是行業別': 'Full company name, not the industry', '職稱': 'Job title', '年數': 'Years',
+  '總投資經驗年數': 'Total years of investment experience', '5年以下': 'Under 5 years', '預期多久達成投資目標': 'How soon do you expect to reach your investment goal?',
+  '1年內': 'Within 1 year', '1–3年': '1–3 years', '10–25年': '10–25 years', '是否投資過股票或股票基金': 'Have you invested in stocks or equity funds?',
+  '是且可承受風險': 'Yes, and I can handle the risk', '是但感到不安': 'Yes, but it made me uneasy', '否但相信可承受': 'No, but I believe I could handle it', '否且會感到不安': 'No, and it would make me uneasy',
+  '每年交易次數': 'Trades per year', '100以上': 'Over 100', '少於5': 'Fewer than 5', '偏好的報酬與虧損區間': 'Preferred range of returns and losses',
+  '高風險商品佔資產比例': 'Share of assets in high-risk products', '開戶主要目的': 'Main purpose of the account', '存款': 'Deposits', '投資': 'Investment', '財富規劃': 'Wealth planning', '無特別原因': 'No particular reason',
+  '檢視投資組合的頻率': 'How often you review your portfolio', '每天數次': 'Several times a day', '每週': 'Weekly', '每季': 'Quarterly', '每年': 'Yearly',
+  '電子結單': 'e-Statements', '電子交易（網上、手機）': 'Online and mobile trading', '中華通 A 股交易': 'China A-shares via Stock Connect', '衍生產品交易': 'Derivatives trading',
+  '選「是」要另簽衍生產品風險披露聲明書。': 'Choosing "Yes" means signing a separate derivatives risk disclosure.',
+  '是否要投資私募基金或結構型商品': 'Do you want to invest in private funds or structured products?',
+  '需要專業投資者資格：近 12 個月內的對帳單，現金加證券合計 800 萬港元以上。': 'This requires Professional Investor status: statements from the last 12 months showing cash and securities of at least HK$8 million in total.',
+  '是否任職於香港證監會持牌法團或註冊機構': 'Do you work for a firm licensed by or registered with the Hong Kong SFC?',
+  '日後是否同意用傳真或 email 傳簽名文件下指示': 'Do you agree to give instructions later by sending signed documents by fax or email?', '例如基金申購。': 'For example, fund subscriptions.',
+  '還沒填': 'Not answered yet', '這一題還沒填': 'This question is not answered yet', '這一題': 'This question',
+  '護照資料頁（上下兩頁，效期內）': 'Passport photo page (both halves; passport still valid)', '身分證正反面': 'Taiwan ID card, front and back',
+  '地址證明（近三個月內的銀行、保險或水電帳單，要有您的姓名和現居地址）': 'Proof of address (bank, insurance or utility bill from the last 3 months, showing your name and current address)',
+  '投資經驗或衍生產品認識的佐證（例如其他券商或銀行的對帳單）': 'Proof of investment experience or derivatives knowledge (e.g. statements from another broker or bank)',
+  '資產證明（近 12 個月內的對帳單，現金和證券合計 800 萬港元以上）': 'Proof of assets (statements from the last 12 months showing cash and securities of at least HK$8 million in total)',
+  '已複製': 'Copied', '請手動複製': 'Please copy it manually', '複製': 'Copy', '再按一次，清掉全部': 'Tap again to clear everything', '清除重填': 'Clear and start over',
+  '台北市': 'Taipei City', '新北市': 'New Taipei City', '桃園市': 'Taoyuan City', '台中市': 'Taichung City', '台南市': 'Tainan City', '高雄市': 'Kaohsiung City', '基隆市': 'Keelung City',
+  '新竹市': 'Hsinchu City', '新竹縣': 'Hsinchu County', '苗栗縣': 'Miaoli County', '彰化縣': 'Changhua County', '南投縣': 'Nantou County', '雲林縣': 'Yunlin County', '嘉義市': 'Chiayi City',
+  '嘉義縣': 'Chiayi County', '屏東縣': 'Pingtung County', '宜蘭縣': 'Yilan County', '花蓮縣': 'Hualien County', '台東縣': 'Taitung County', '澎湖縣': 'Penghu County', '金門縣': 'Kinmen County', '連江縣': 'Lienchiang County',
+};
+const UNIT_EN = { '年': 'years', '萬美元': '× US$10,000' };
+const tr = s => (en() && s != null && Object.prototype.hasOwnProperty.call(EN, s)) ? EN[s] : s;
+const NUM_EN = ['', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+const num = i => (en() ? NUM_EN : NUM)[i];
+function applyStatic() {
+  document.documentElement.lang = en() ? 'en' : 'zh-Hant';
+  for (const el of document.querySelectorAll('[data-en]')) {
+    if (el.dataset.zh == null) el.dataset.zh = el.textContent;
+    el.textContent = en() ? el.dataset.en : el.dataset.zh;
+  }
+  const out = document.getElementById('out');
+  if (out.dataset.zhLabel == null) out.dataset.zhLabel = out.getAttribute('aria-label');
+  out.setAttribute('aria-label', en() ? out.dataset.enLabel : out.dataset.zhLabel);
+  document.getElementById('send-num').textContent = en() ? '11' : '十一';
+  const b = document.getElementById('lang');
+  b.textContent = en() ? '中文' : 'English';
+  b.setAttribute('lang', en() ? 'zh-Hant' : 'en');
+  b.setAttribute('aria-label', en() ? '切換成中文' : 'Switch to English');
+}
 const TO = 'etowl@fcgm.sg';
 const DEFAULTS = { addr_ctry: '台灣', corr_same: '是', opt_estmt: '是', opt_etrade: '是', opt_connect: '是', opt_deriv: '是', pi: '是', sfc: '否', fax: '是' };
 const NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -272,9 +373,9 @@ function twId(v) {
 function mobileOk(v) {
   const d = v.replace(/[\s\-()]/g, '');
   if (/^09\d{8}$/.test(d)) return '';
-  if (/^09/.test(d)) return '台灣手機是 09 開頭共 10 碼，現在是 ' + d.length + ' 碼';
+  if (/^09/.test(d)) return en() ? 'A Taiwan mobile number starts with 09 and has 10 digits; this one has ' + d.length + '.' : '台灣手機是 09 開頭共 10 碼，現在是 ' + d.length + ' 碼';
   if (/^\+\d{8,15}$/.test(d)) return '';
-  return '台灣手機請填 09 開頭 10 碼；其他地區請加國碼，例如 +852';
+  return en() ? 'Enter a Taiwan mobile (09 + 8 digits), or add the country code for other places, e.g. +852' : '台灣手機請填 09 開頭 10 碼；其他地區請加國碼，例如 +852';
 }
 function addrOk(v) {
   if (!/[區鄉鎮市]/.test(v)) return '請從鄉鎮市區開始寫，例如「八德區廣興路102號12樓」';
@@ -299,29 +400,30 @@ const derivKnown = () => S.dk_c === '是' || S.dk_w === '是' || ['x_warr', 'x_f
 const derivAnswered = () => S.dk_c && S.dk_w && ['x_warr', 'x_fut', 'x_struct'].every(k => S[k]);
 function derivIssue() {
   if (S.opt_deriv !== '是' || !derivAnswered() || derivKnown()) return '';
-  return '開通衍生產品交易，需要相關的課程、工作或交易經驗。您在第六、七部分都填沒有，請把這一項改成「否」，或回到第六、七部分補上。';
+  return en() ? 'Derivatives trading needs a related course, work experience or trading experience. You answered none in parts 6 and 7, so change this to "No" or go back and add your experience.' : '開通衍生產品交易，需要相關的課程、工作或交易經驗。您在第六、七部分都填沒有，請把這一項改成「否」，或回到第六、七部分補上。';
 }
 function piNote() {
   if (S.pi !== '是') return '';
   const low = [];
-  if (S.liquid && S.liquid !== '100萬以上') low.push('流動資產「' + S.liquid + '」');
+  const liqShown = byId.liquid ? (byId.liquid.opts.find(o => (Array.isArray(o) ? o[0] : o) === S.liquid) || S.liquid) : S.liquid;
+  if (S.liquid && S.liquid !== '100萬以上') low.push(en() ? 'liquid assets of US$' + tr(Array.isArray(liqShown) ? liqShown[1] : liqShown) : '流動資產「' + S.liquid + '」');
   const n = val('networth');
-  if (/^\d+$/.test(n) && +n < 103) low.push('資產淨值「' + (+n) + ' 萬美元」');
+  if (/^\d+$/.test(n) && +n < 103) low.push(en() ? 'net worth of about US$' + (+n * 10000).toLocaleString('en-US') : '資產淨值「' + (+n) + ' 萬美元」');
   if (!low.length) return '';
-  return '專業投資者資格需要現金加證券合計 800 萬港元（約 103 萬美元）以上。您在第三部分填的' + low.join('、') + '低於這個數字，兩邊請確認一下。';
+  return en() ? 'Professional Investor status needs cash and securities of at least HK$8 million (about US$1.03 million). Your ' + low.join(' and ') + ' in part 3 is below that. Please check both.' : '專業投資者資格需要現金加證券合計 800 萬港元（約 103 萬美元）以上。您在第三部分填的' + low.join('、') + '低於這個數字，兩邊請確認一下。';
 }
 
 // ---------- 畫面 ----------
 function part(title, note) {
   partNo += 1;
-  TITLES[partNo] = title;
+  TITLES[partNo] = tr(title);
   body = h('div', { class: 'fields' });
   parts.append(h('section', { class: 'part', id: 'part-' + partNo },
-    h('h2', null, h('span', { class: 'num', text: NUM[partNo] }), title),
-    note ? h('p', { class: 'pnote', text: note }) : null, body));
+    h('h2', null, h('span', { class: 'num', text: num(partNo) }), tr(title)),
+    note ? h('p', { class: 'pnote', text: tr(note) }) : null, body));
 }
 function lead(text, hint, show) {
-  const d = h('div', { class: 'lead' }, h('span', { class: 'lab', text }), hint ? h('span', { class: 'hint', text: hint }) : null);
+  const d = h('div', { class: 'lead' }, h('span', { class: 'lab', text: tr(text) }), hint ? h('span', { class: 'hint', text: tr(hint) }) : null);
   body.append(d);
   if (show) notes.push({ el: d, vis: show });
 }
@@ -331,18 +433,18 @@ function add(f) {
   const isInput = f.type === 'text' || f.type === 'select';
   const box = h('div', { class: 'q' + (f.w ? ' ' + f.w : '') + (f.lay === 'inline' ? ' inline' : ''), id: 'q-' + f.id });
   f.box = box;
-  if (f.label) box.append(h(isInput ? 'label' : 'div', { class: 'lab', for: isInput ? f.id : null, id: 'l-' + f.id, text: f.label }));
-  if (f.hint) box.append(h('div', { class: 'hint', text: f.hint }));
+  if (f.label) box.append(h(isInput ? 'label' : 'div', { class: 'lab', for: isInput ? f.id : null, id: 'l-' + f.id, text: tr(f.label) }));
+  if (f.hint) box.append(h('div', { class: 'hint', text: tr(f.hint) }));
   if (f.type === 'text') {
-    const inp = h('input', { id: f.id, type: f.kind || 'text', inputmode: f.mode, placeholder: f.ph, autocomplete: f.ac || 'off', maxlength: f.max, autocapitalize: f.up ? 'characters' : 'off', class: f.up ? 'up' : null, spellcheck: 'false' });
+    const inp = h('input', { id: f.id, type: f.kind || 'text', inputmode: f.mode, placeholder: tr(f.ph), autocomplete: f.ac || 'off', maxlength: f.max, autocapitalize: f.up ? 'characters' : 'off', class: f.up ? 'up' : null, spellcheck: 'false' });
     inp.value = S[f.id] || '';
     inp.addEventListener('input', () => { S[f.id] = inp.value; changed(); });
     inp.addEventListener('blur', () => { f.touched = true; paintMsg(f); });
     f.focus = () => inp.focus({ preventScroll: true });
-    box.append(f.unit ? h('div', { class: 'unit' }, inp, h('span', { text: f.unit })) : inp);
+    box.append(f.unit ? h('div', { class: 'unit' }, inp, h('span', { text: en() ? (UNIT_EN[f.unit] || f.unit) : f.unit })) : inp);
   } else if (f.type === 'select') {
-    const sel = h('select', { id: f.id }, h('option', { value: '', text: '請選擇' }));
-    for (const o of f.opts) sel.append(h('option', { value: o, text: o }));
+    const sel = h('select', { id: f.id }, h('option', { value: '', text: tr('請選擇') }));
+    for (const o of f.opts) sel.append(h('option', { value: o, text: tr(o) }));
     sel.value = S[f.id] || '';
     sel.addEventListener('change', () => { S[f.id] = sel.value; f.touched = true; changed(); });
     f.focus = () => sel.focus({ preventScroll: true });
@@ -352,7 +454,7 @@ function add(f) {
     const g = h('div', { class: 'chips' + (f.lay && f.lay !== 'inline' ? ' ' + f.lay : ''), role: multi ? 'group' : 'radiogroup', 'aria-labelledby': f.label ? 'l-' + f.id : null, 'data-f': f.id });
     const values = f.opts.map(o => (Array.isArray(o) ? o[0] : o));
     f.opts.forEach((o, i) => {
-      const b = h('button', { type: 'button', class: 'chip', role: multi ? 'checkbox' : 'radio', 'aria-checked': 'false', 'data-v': values[i], text: Array.isArray(o) ? o[1] : o });
+      const b = h('button', { type: 'button', class: 'chip', role: multi ? 'checkbox' : 'radio', 'aria-checked': 'false', 'data-v': values[i], text: tr(Array.isArray(o) ? o[1] : o) });
       b.addEventListener('click', () => {
         if (multi) {
           const cur = new Set(S[f.id] || []);
@@ -403,7 +505,7 @@ function err(f) {
 function paintMsg(f) {
   const m = f.touched || f.flag ? err(f) : '';
   const show = m && (m !== '還沒填' || f.flag);
-  f.msg.textContent = show ? (m === '還沒填' ? '這一題還沒填' : m) : '';
+  f.msg.textContent = show ? tr(m === '還沒填' ? '這一題還沒填' : m) : '';
   f.box.classList.toggle('bad', !!show);
 }
 function refresh() {
@@ -420,9 +522,9 @@ function refresh() {
     if (n.vis) { n.el.hidden = !n.vis(); continue; }
     const t = n.test();
     n.el.hidden = !t;
-    n.el.textContent = t;
+    n.el.textContent = tr(t);
   }
-  $('#count').textContent = '已填 ' + done + '／' + total;
+  $('#count').textContent = en() ? done + ' / ' + total + ' done' : '已填 ' + done + '／' + total;
   $('#bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
 }
 function changed() {
@@ -511,7 +613,7 @@ function render() {
 
   part('投資經驗', '每一項選您實際投資過多久。');
   for (const [id, lab] of EXP_ROWS) P(id, lab, EXP, { lay: 'five' });
-  const fill = h('button', { type: 'button', class: 'ghost', id: 'exp-none', text: '沒選的都填「無」' });
+  const fill = h('button', { type: 'button', class: 'ghost', id: 'exp-none', text: tr('沒選的都填「無」') });
   fill.addEventListener('click', () => { for (const [id] of EXP_ROWS) if (!S[id]) S[id] = '無'; changed(); });
   body.append(fill);
 
@@ -561,6 +663,7 @@ function build() {
 
   L.push('第一證券（香港）個人開戶資料');
   L.push('（線上填寫，問答 v5）');
+  if (en()) L.push('（客戶用英文介面填寫；自由填寫的欄位可能是英文）');
 
   sec('一、基本資料');
   q('中文姓名', get('name_zh'));
@@ -692,7 +795,7 @@ function jump(f) {
   if (f.focus) f.focus();
 }
 async function copy(text, btn) {
-  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  const label = btn.textContent;
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
     try {
@@ -705,7 +808,7 @@ async function copy(text, btn) {
       ta.remove();
     } catch (e2) { ok = false; }
   }
-  btn.textContent = ok ? '已複製' : '請手動複製';
+  btn.textContent = tr(ok ? '已複製' : '請手動複製');
   setTimeout(() => { btn.textContent = label; }, 2200);
 }
 
@@ -716,9 +819,9 @@ $('#go').addEventListener('click', () => {
   list.textContent = '';
   if (todo.length) {
     $('#result').hidden = true;
-    $('#todo-h').textContent = '還有 ' + todo.length + ' 題要補，點一下就會跳過去：';
+    $('#todo-h').textContent = en() ? todo.length + ' item' + (todo.length > 1 ? 's' : '') + ' still need an answer. Tap one to jump to it:' : '還有 ' + todo.length + ' 題要補，點一下就會跳過去：';
     const row = (f, text) => {
-      const b = h('button', { type: 'button' }, h('b', { text: NUM[f.part] }), text);
+      const b = h('button', { type: 'button' }, h('b', { text: num(f.part) }), text);
       b.addEventListener('click', () => jump(f));
       list.append(h('li', null, b));
     };
@@ -728,9 +831,9 @@ $('#go').addEventListener('click', () => {
         if (!first.has(t.f.part)) first.set(t.f.part, t.f);
         n.set(t.f.part, (n.get(t.f.part) || 0) + 1);
       }
-      for (const [p, f] of first) row(f, TITLES[p] + '　還有 ' + n.get(p) + ' 題');
+      for (const [p, f] of first) row(f, TITLES[p] + (en() ? ' – ' + n.get(p) + ' left' : '　還有 ' + n.get(p) + ' 題'));
     } else {
-      for (const t of todo) row(t.f, t.label + '　' + t.msg);
+      for (const t of todo) row(t.f, tr(t.label) + (en() ? ' – ' : '　') + tr(t.msg === '還沒填' ? '還沒填' : t.msg));
     }
     $('#todo').hidden = false;
     $('#todo').scrollIntoView({ block: 'nearest' });
@@ -745,7 +848,7 @@ $('#go').addEventListener('click', () => {
   $('#manual').open = false;
   const at = $('#attach');
   at.textContent = '';
-  for (const a of attachments()) at.append(h('li', { text: a }));
+  for (const a of attachments()) at.append(h('li', { text: tr(a) }));
   $('#result').hidden = false;
   $('#result').scrollIntoView({ block: 'start' });
 });
@@ -759,11 +862,11 @@ let armed = 0;
 $('#reset').addEventListener('click', e => {
   const b = e.currentTarget;
   if (!armed) {
-    b.textContent = '再按一次，清掉全部';
-    armed = setTimeout(() => { armed = 0; b.textContent = '清除重填'; }, 4000);
+    b.textContent = tr('再按一次，清掉全部');
+    armed = setTimeout(() => { armed = 0; b.textContent = tr('清除重填'); }, 4000);
     return;
   }
-  clearTimeout(armed); armed = 0; b.textContent = '清除重填';
+  clearTimeout(armed); armed = 0; b.textContent = tr('清除重填');
   try { sessionStorage.removeItem(KEY); } catch (e2) { /* 沒存過 */ }
   S = Object.assign({}, DEFAULTS);
   $('#result').hidden = true; $('#todo').hidden = true;
@@ -771,8 +874,19 @@ $('#reset').addEventListener('click', e => {
   window.scrollTo(0, 0);
 });
 
+$('#lang').addEventListener('click', () => {
+  LANG = en() ? 'zh' : 'en';
+  try { sessionStorage.setItem(LKEY, LANG); } catch (e) { /* 記不住就算了 */ }
+  const y = window.scrollY;
+  applyStatic();
+  $('#result').hidden = true; $('#todo').hidden = true;
+  render();
+  window.scrollTo(0, y);
+});
+
 S = Object.assign({}, DEFAULTS);
 try { Object.assign(S, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) { /* 沒有草稿 */ }
+applyStatic();
 render();
 })();
 </script>
